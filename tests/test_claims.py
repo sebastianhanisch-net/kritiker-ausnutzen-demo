@@ -176,10 +176,14 @@ def test_zwei_kritiker_helfen_nur_wenig():
 
 
 def test_viel_speicher_und_wuerfeln_kippt_kaum():
-    """„Mit 4000 Übergängen und Streuung 1 oder 2 kippt kaum noch etwas“ (Stichprobe: ein Zufalls-Seed, die biegsamen 9 × 5 und 17 × 9 Glocken)."""
-    for krit, sigma in (("9x5", 1.0), ("17x9", 2.0)):
-        assert m.zelle(krit, N=4000, sigma_e=sigma, mit_fehler=False)["z"]["gekippt"] <= 1
-    assert "mit 4000 Übergängen und Streuung 1 oder 2 kippt dagegen kaum noch etwas" in README
+    """„Mit 4000 Übergängen und Streuung 1 oder 2 kippt kaum noch etwas: höchstens 1 von 32 Läufen“.
+
+    Gemessen am 2026-12-24 über 5 × 3, 9 × 5 und 17 × 9 Glocken, Streuung 1 und 2, Zufalls-Seeds 1000, 2000 und 3000 (18 Zellen, rund 5 Minuten):
+    17 Zellen mit 0, eine (17 × 9, Streuung 1, Seed 2000) mit 1. Geprüft wird hier eine Stichprobe samt dieser Zelle.
+    """
+    for krit, sigma, seed in (("9x5", 1.0, 1000), ("17x9", 2.0, 1000), ("17x9", 1.0, 2000)):
+        assert m.zelle(krit, N=4000, sigma_e=sigma, seed=seed, mit_fehler=False)["z"]["gekippt"] <= 1
+    assert "kippt dagegen kaum noch etwas (höchstens 1 von 32 Läufen; 5 × 3, 9 × 5 und 17 × 9 Glocken, je Zufalls-Seeds 1000, 2000 und 3000)" in README
 
 
 def test_angehaeufte_daten_bei_a_1_andere_seeds():

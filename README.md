@@ -30,7 +30,7 @@ Alle Zahlen: skalare Strecke (a = 1, Störung 0,5, Grenze 1, r = 1), 32 Läufe, 
 
 **Kurz:** Ein biegsamer, kaum gedämpfter Kritiker (Ridge 0,00001), dessen Minimum die Regel sucht, kippt sie hier oft, vor allem weil er an den gewählten Stellen zu billig schätzt (bei 5 × 3 Glocken nur schwach sichtbar).
 Ein steifer Kritiker oder Ridge 0,1 verhindert das bei 200 Übergängen, wenn mit Streuung 0,3 bis 1 gewürfelt wird; schwächeres Dämpfen (Ridge 0,001) verringert es nur. Bei 200 Übergängen rettet mehr Würfeln allein den kaum gedämpften
-biegsamen Kritiker nicht; mit 4000 Übergängen und Streuung 1 oder 2 kippt dagegen kaum noch etwas. Neue Daten, die die alten ersetzen, heilen in acht Runden den kaum gedämpften 9 × 5- und 17 × 9-Kritiker nicht.
+biegsamen Kritiker nicht; mit 4000 Übergängen und Streuung 1 oder 2 kippt dagegen kaum noch etwas (höchstens 1 von 32 Läufen; 5 × 3, 9 × 5 und 17 × 9 Glocken, je Zufalls-Seeds 1000, 2000 und 3000). Neue Daten, die die alten ersetzen, heilen in acht Runden den kaum gedämpften 9 × 5- und 17 × 9-Kritiker nicht.
 
 ### Der Ausgangsfall (200 Übergänge, Würfeln 0,3, Ridge 0,00001, Zufalls-Seed 1000)
 
