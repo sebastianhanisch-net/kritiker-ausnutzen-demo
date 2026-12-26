@@ -79,6 +79,19 @@ Weiter unten: **das Beispiel Schritt für Schritt**, **Was sucht sich die Regel 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/kritiker-ausnutzen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Prüfer, im Fach Kritiker, schätzt aus Beobachtungen, wie teuer eine Korrektur ist, und die neue Regel nimmt jeweils die Korrektur, die er am billigsten einschätzt. Dabei findet sie gern genau die Stellen, an denen er sich zu seinen Gunsten irrt: Dort sieht alles billig aus, obwohl es teuer ist.
+
+Ein biegsamer Prüfer kann mehr Feinheiten nachbilden, liegt aber bei wenigen Beobachtungen auch eher stark daneben, und die Regel sucht gerade dort. Kräftiges Dämpfen, ein steifer Prüfer oder viel mehr Beobachtungen helfen. Nur kräftiger zu würfeln rettet den biegsamen, kaum gedämpften Prüfer bei wenigen Beobachtungen nicht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/kritiker-ausnutzen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert Die Regel nutzt den Kritiker aus", expanded=True):
     st.markdown(
         r"""
@@ -339,6 +352,24 @@ st.markdown("---")
 # --- Mathematik -----------------------------------------------------------------------------------------------------------------------------
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/kritiker-ausnutzen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind eine Abweichung $x$, eine Korrektur $u$ mit $|u| \le u_{\max}$, eine Strecke $x' = a\,x + u + w$, Kosten je Schritt und ein Speicher aus Übergängen der Startregel. Gesucht ist eine bessere Regel aus dem Kritiker.
+
+| Symbol | Bedeutung |
+|---|---|
+| $x$, $u$, $x'$ | Abweichung, Korrektur, nächste Abweichung |
+| $\varphi(x,u)$, $\theta$ | Merkmale und Gewichte des Kritikers |
+| $\hat Q(x,u)$ | Schätzung der Kosten einer Korrektur |
+| $\gamma$ | Faktor für spätere Kosten |
+| $\lambda$ | Ridge-Dämpfung der Glockengewichte |
+| $J$, $J^*$ | mittlere Kosten je Schritt einer Regel und der besten Regel |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/kritiker-ausnutzen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben: eine Abweichung $x$, eine Korrektur $u$ mit $|u| \le u_{\max}$, die Strecke $x' = a\,x + u + w$ mit $w \sim N(0, s^2)$, Kosten $x^2 + r\,u^2$ je Schritt,
